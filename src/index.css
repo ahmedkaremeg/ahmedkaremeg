@@ -785,7 +785,7 @@ p {
   color: rgba(218, 226, 238, 0.58);
 }
 .work-stack {
-  max-width: 148px;
+  max-width: 174px;
   font-family: var(--font-mono);
   font-size: 8px;
   line-height: 1.55;
@@ -2335,6 +2335,22 @@ p {
   }
   .skill-line {
     display: none;
+  }
+  .scene-copy--toolbox .tool-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .scene-copy--toolbox .tool-list li {
+    grid-template-columns: 58px minmax(0, 1fr);
+    padding: 4px 0;
+  }
+  .scene-copy--toolbox .tool-name {
+    font-size: 10.5px;
+  }
+  .scene-copy--toolbox .tool-line {
+    white-space: normal;
+    font-size: 7.6px;
+    line-height: 1.4;
   }
   .timeline {
     max-width: none;
