@@ -641,6 +641,12 @@ p {
 }
 
 /* the wider stack, a step below the core list */
+.scene-copy--toolbox .skill-list {
+  margin-top: 20px;
+}
+.scene-copy--toolbox .skill-list li {
+  padding: 6px 0 5px;
+}
 .tool-group {
   width: 100%;
   max-width: 480px;

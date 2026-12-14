@@ -768,7 +768,7 @@ export default function WorldFlight() {
             {SCENES.map((scene, i) => (
               <article
                 key={scene.id}
-                className={`scene-copy scene-copy--${scene.copySide}${scene.id === "home" ? " scene-copy--hero" : ""}`}
+                className={`scene-copy scene-copy--${scene.copySide} scene-copy--${scene.id}${scene.id === "home" ? " scene-copy--hero" : ""}`}
                 ref={copyRefSetters[i]}
                 aria-hidden={focusIndex !== i}
                 inert={focusIndex !== i}
