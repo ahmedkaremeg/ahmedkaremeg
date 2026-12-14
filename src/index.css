@@ -855,6 +855,54 @@ p {
   }
 }
 
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px 7px 11px;
+  border: 1px solid rgba(247, 234, 213, 0.16);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 234, 213, 0.7);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+.elsewhere a svg {
+  flex: none;
+  color: rgba(244, 178, 94, 0.75);
+  transition: color 0.25s ease;
+}
+.elsewhere a:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 178, 94, 0.6);
+  background: rgba(244, 178, 94, 0.06);
+  color: var(--paper);
+}
+.elsewhere a:hover svg {
+  color: var(--gold);
+}
+.elsewhere--archive {
+  margin-top: 22px;
+}
+.elsewhere--archive a {
+  padding: 9px 16px 9px 13px;
+  font-size: 9.5px;
+}
+
 /* ------------------------------------------------------------------ */
 /*  Stage UI: route, meter, hint, coordinates                          */
 /* ------------------------------------------------------------------ */

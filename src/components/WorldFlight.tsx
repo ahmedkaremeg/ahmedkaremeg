@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  LINKS,
   MILESTONES,
   PROFILE,
   PROJECTS,
@@ -202,6 +203,38 @@ export function CopyEmailButton() {
   );
 }
 
+function BrandGlyph({ kind }: { kind: "github" | "linkedin" }) {
+  if (kind === "github") {
+    return (
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M13.63 1H2.37C1.61 1 1 1.61 1 2.37v11.26C1 14.39 1.61 15 2.37 15h11.26c.76 0 1.37-.61 1.37-1.37V2.37C15 1.61 14.39 1 13.63 1ZM5.34 13.04H3.2V6.13h2.14v6.91ZM4.27 5.19a1.24 1.24 0 1 1 0-2.48 1.24 1.24 0 0 1 0 2.48Zm8.77 7.85h-2.14V9.68c0-.8-.29-1.35-1-1.35-.55 0-.87.37-1.02.73-.05.13-.06.31-.06.49v3.49H6.68s.03-5.66 0-6.91h2.14v.98c.28-.44.79-1.07 1.93-1.07 1.41 0 2.47.92 2.47 2.9v4.1Z" />
+    </svg>
+  );
+}
+
+/** The links row, borrowed from the old profile badges and redrawn as chips. */
+export function ElsewhereLinks({ className }: { className?: string }) {
+  return (
+    <ul className={`elsewhere${className ? ` ${className}` : ""}`} aria-label="Elsewhere">
+      {LINKS.map((link) => (
+        <li key={link.label}>
+          <a href={link.href} target="_blank" rel="noreferrer noopener">
+            <BrandGlyph kind={link.icon} />
+            <span>{link.label}</span>
+            <ArrowUpRight size={11} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Copy for each stop                                                 */
 /* ------------------------------------------------------------------ */
@@ -371,6 +404,7 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         </a>
         <CopyEmailButton />
       </div>
+      <ElsewhereLinks />
       <p className="contact-note">
         <span className="status-dot" aria-hidden="true" />
         Open to new frontend opportunities · Cairo, Egypt

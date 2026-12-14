@@ -6,7 +6,7 @@ import {
   type PreviewKind,
 } from "../data/portfolio";
 import { jumpToScene, prefersReducedMotion, scrollToTop } from "../lib/navigation";
-import { CopyEmailButton } from "./WorldFlight";
+import { CopyEmailButton, ElsewhereLinks } from "./WorldFlight";
 
 function ArrowUp({ size = 14 }: { size?: number }) {
   return (
@@ -563,6 +563,7 @@ export default function Archive() {
             </a>
             <CopyEmailButton />
           </div>
+          <ElsewhereLinks className="elsewhere--archive" />
           <p className="archive-contact__meta">
             {PROFILE.name} · {PROFILE.role} · {PROFILE.location}
           </p>
@@ -597,6 +598,12 @@ export default function Archive() {
             </button>
             <a href={`mailto:${PROFILE.email}`}>Email</a>
             <a href={`tel:${PROFILE.phoneHref}`}>Phone</a>
+            <a href="https://github.com/ahmedkaremeg" target="_blank" rel="noreferrer noopener">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/ahmedkaremeg" target="_blank" rel="noreferrer noopener">
+              LinkedIn
+            </a>
           </nav>
           <div className="site-footer__meta">
             <span>© {year} {PROFILE.name}</span>

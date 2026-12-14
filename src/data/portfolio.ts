@@ -42,6 +42,18 @@ export const PROFILE = {
   stack: ["HTML", "JavaScript", "CSS", "Tailwind", "React", "TypeScript"],
 } as const;
 
+export interface ProfileLink {
+  label: string;
+  href: string;
+  icon: "github" | "linkedin";
+}
+
+/** Only profiles confirmed to be his and reachable. */
+export const LINKS: readonly ProfileLink[] = [
+  { label: "GitHub", href: "https://github.com/ahmedkaremeg", icon: "github" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ahmedkaremeg", icon: "linkedin" },
+] as const;
+
 export interface Skill {
   name: string;
   line: string;
