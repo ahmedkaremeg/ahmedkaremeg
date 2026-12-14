@@ -459,7 +459,7 @@ export function StudioArt() {
           </g>
         ))}
 
-        {/* framed GIS map + shelf */}
+        {/* framed city map + shelf */}
         <g>
           <rect x={-330} y={-376} width="92" height="72" fill="#E7D8BF" stroke="#C98B4D" strokeWidth="2" />
           <rect x={-335} y={-381} width="102" height="82" fill="none" stroke="#3D2E2B" strokeWidth="2.4" />
@@ -477,7 +477,7 @@ export function StudioArt() {
             <circle key={cx} cx={cx} cy={-293} r="1.6" fill={GOLD} />
           ))}
           <text x={-284} y={-310} textAnchor="middle" className="w-mono" fontSize="5" letterSpacing="0.8" fill="#263343">
-            NILE BASIN / GIS
+            CAIRO / NILE
           </text>
         </g>
         <g>
@@ -930,9 +930,9 @@ export function JourneyArt() {
         </g>
       </g>
 
-      <JourneyTotem x={-406} top={-312} year="2019" caption="GIS · TANTA" accent={GOLD} icon="cap" />
-      <JourneyTotem x={-148} top={-336} year="2022" caption="FRONTEND" accent={TEAL} icon="code" />
-      <JourneyTotem x={124} top={-366} year="NOW" caption="3+ YEARS" accent={CORAL} icon="arrow" />
+      <JourneyTotem x={-406} top={-312} year="2019" caption="TANTA UNIVERSITY" accent={GOLD} icon="cap" />
+      <JourneyTotem x={-148} top={-336} year="2022" caption="THE WEB" accent={TEAL} icon="code" />
+      <JourneyTotem x={124} top={-366} year="NOW" caption="XPO LIVE" accent={CORAL} icon="arrow" />
 
       <Palm x={-512} scale={0.9} flip />
       <Palm x={252} scale={0.86} />
@@ -956,9 +956,9 @@ export function JourneyArt() {
 /* ================================================================== */
 
 const SCREEN_DEFS = [
-  { key: "grid", cx: -197, cy: -262, w: 190, h: 120, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / NILE GRID", meta: "REACT · TYPESCRIPT · SVG" },
-  { key: "souq", cx: 48, cy: -238, w: 200, h: 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / SOUQ", meta: "REACT · TAILWIND" },
-  { key: "type", cx: 291, cy: -276, w: 190, h: 120, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "03 / KHATT", meta: "REACT · TYPE · CSS" },
+  { key: "grid", cx: -197, cy: -262, w: 190, h: 120, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / XPO", meta: "NEXT.JS · PRISMA · POSTGRES" },
+  { key: "souq", cx: 48, cy: -238, w: 200, h: 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / XPO TILL", meta: "RUST · TAURI" },
+  { key: "type", cx: 291, cy: -276, w: 190, h: 120, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "03 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
 ] as const;
 
 function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
@@ -1028,7 +1028,7 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
         <rect x="-100" y="-62.5" width="200" height="125" fill="#F4E7D3" />
         <rect x="-100" y="-62.5" width="200" height="14" fill="#1C1420" />
         <text x="-90" y="-52.2" className="w-serif" fontSize="10" letterSpacing="1.6" fill={CREAM}>
-          souq
+          XPO TILL
         </text>
         <rect x="-52" y="-56" width="60" height="6" rx="3" fill="#3A2C34" />
         <circle cx="-58" cy="-53" r="2" fill={MUTE} />
@@ -1036,14 +1036,14 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
         <path d="M 82 -49 L 84.6 -49 L 86.6 -42.6 L 89 -42.6" fill="none" stroke={CREAM} strokeOpacity="0.6" strokeWidth="0.9" strokeLinecap="round" />
 
         <text x="-90" y="-31" className="w-serif" fontSize="13" fill="#2A1C21">
-          Made by hand,
+          Shift open,
         </text>
         <text x="-90" y="-18.5" className="w-serif" fontSize="13" fontStyle="italic" fill="#A2563B">
-          sent with care.
+          till running.
         </text>
         <rect x="58" y="-34" width="34" height="8" rx="4" fill="#1C1420" />
         <text x="75" y="-28" textAnchor="middle" className="w-mono" fontSize="4.8" letterSpacing="1" fill={GOLD}>
-          SHOP ALL
+          CASH OUT
         </text>
 
         {[
@@ -1094,17 +1094,17 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
         <circle key={cx} cx={cx} cy="-54" r="1.4" fill={[CORAL, CREAM, "#8F7C9B"][i]} opacity="0.8" />
       ))}
       <text x="64" y="-52" className="w-mono" fontSize="5" letterSpacing="1.4" fill={MUTE}>
-        KHATT / 03
+        PORTFOLIO / 03
       </text>
       <text x="-68" y="22" className="w-serif" fontSize="66" fill={CREAM}>
-        Aa
+        AK
       </text>
       <text x="-72" y="14" className="w-serif" fontSize="46" fill={CORAL} opacity="0.55" transform="rotate(-8 -60 5)">
-        Aa
+        AK
       </text>
       <line x1="-60" y1="32" x2="16" y2="32" stroke={CREAM} strokeOpacity="0.16" strokeWidth="1" />
       <text x="-60" y="44" className="w-mono" fontSize="5.2" letterSpacing="1.4" fill={MUTE}>
-        DISPLAY / 400
+        ONE PAGE / FLIGHT
       </text>
 
       <line x1="26" y1="-38" x2="26" y2="44" stroke={CREAM} strokeOpacity="0.1" strokeWidth="1" />
@@ -1131,7 +1131,7 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
       </text>
       <circle cx="72" cy="48" r="3" fill="none" stroke={CORAL} strokeOpacity="0.7" strokeWidth="0.9" />
       <text x="34" y="50" className="w-mono" fontSize="4.6" letterSpacing="1" fill={CORAL} opacity="0.8">
-        SHARE
+        REPLAY
       </text>
     </>
   );

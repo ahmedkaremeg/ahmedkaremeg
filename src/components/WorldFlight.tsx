@@ -14,6 +14,7 @@ import {
   PROJECTS,
   SCENES,
   SKILLS,
+  TOOLS,
   type SceneId,
 } from "../data/portfolio";
 import {
@@ -223,8 +224,8 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         I build interfaces that feel like <em>places.</em>
       </p>
       <p className="copy-body copy-body--wide">
-        Frontend developer from Cairo with {PROFILE.experience} of experience,
-        turning ideas into fast, accessible and memorable web experiences.
+        Frontend developer in Cairo, building fast and accessible interfaces — and
+        XPO, management software that runs a working internet cafe.
       </p>
       <p className="copy-meta">
         <span>25 years old</span>
@@ -237,25 +238,24 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
   ),
   about: (
     <>
-      <p className="copy-eyebrow">The mapmaker in the browser</p>
+      <p className="copy-eyebrow">Behind the interface</p>
       <h2 id="scene-title-about" className="copy-title">
-        A GIS graduate who found his <em>medium</em> in the browser.
+        A frontend developer who found his <em>medium</em> in the browser.
       </h2>
       <p className="copy-body">
-        I&apos;m Ahmed Karem, 25, based in Cairo. I studied Geographic Information
-        Systems at Tanta University&apos;s Faculty of Arts and graduated in 2019 —
-        then followed my curiosity into frontend development. For the past{" "}
-        <strong>3+ years</strong> I&apos;ve been turning maps, ideas and interfaces
-        into things people can actually use.
+        I&apos;m Ahmed Karem, 25, based in Cairo. I studied at the Faculty of Arts at
+        Tanta University and graduated in 2019, then taught myself to build for the
+        web. Today I design and ship the whole thing: XPO, the cashier that goes
+        with it, and the page you&apos;re flying through.
       </p>
       <dl className="copy-facts">
         <div>
-          <dt>Experience</dt>
-          <dd>3+ years</dd>
+          <dt>Shipped</dt>
+          <dd>XPO, live in a cafe</dd>
         </div>
         <div>
           <dt>Graduated</dt>
-          <dd>GIS · 2019</dd>
+          <dd>2019</dd>
         </div>
         <div>
           <dt>Based in</dt>
@@ -271,9 +271,9 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         A small arsenal, <em>deeply used.</em>
       </h2>
       <p className="copy-body">
-        I work across the whole front end — from semantic markup and resilient
-        layouts to typed component systems. I pick the simplest tool that makes
-        the experience feel effortless.
+        Six tools I reach for every day, from semantic markup to typed component
+        systems. Below them, the rest of the stack I&apos;ve built with and can pick
+        up without ceremony.
       </p>
       <ul className="skill-list" aria-label="Core skills">
         {SKILLS.map((skill, i) => (
@@ -286,18 +286,29 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
           </li>
         ))}
       </ul>
+      <div className="tool-group">
+        <p className="tool-group__label">Also worked with</p>
+        <ul className="tool-list" aria-label="Also worked with">
+          {TOOLS.map((tool) => (
+            <li key={tool.name}>
+              <span className="tool-name">{tool.name}</span>
+              <span className="tool-line">{tool.line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   ),
   journey: (
     <>
       <p className="copy-eyebrow">The flight path</p>
       <h2 id="scene-title-journey" className="copy-title">
-        From maps to <em>micro-interactions.</em>
+        From curiosity to a <em>product in use.</em>
       </h2>
       <p className="copy-body">
-        GIS taught me how to read a landscape. Frontend taught me how to build
-        one. Three-plus years of shipping interfaces has been one long,
-        deliberate flight.
+        It started with a page that had to look right in a browser. It ends — for
+        now — with software running a real cafe, and a lot still to build. One
+        long, deliberate flight.
       </p>
       <ol className="timeline">
         {MILESTONES.map((item) => (
@@ -319,8 +330,8 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         Built to be used, <em>not just admired.</em>
       </h2>
       <p className="copy-body">
-        Three independent builds that show how I think about geodata, commerce
-        and type — each one designed and coded end to end.
+        Three things I designed and built: the system, its offline cashier, and
+        this page — each one designed and coded end to end.
       </p>
       <ul className="work-list" aria-label="Selected projects">
         {PROJECTS.map((project) => (
@@ -355,6 +366,9 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         <a className="btn btn--primary" href={`mailto:${PROFILE.email}`}>
           {PROFILE.email}
           <ArrowUpRight />
+        </a>
+        <a className="btn btn--ghost" href={`tel:${PROFILE.phoneHref}`}>
+          {PROFILE.phone}
         </a>
         <CopyEmailButton />
       </div>

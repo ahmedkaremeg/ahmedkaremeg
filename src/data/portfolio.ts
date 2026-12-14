@@ -32,10 +32,10 @@ export const PROFILE = {
   age: 25,
   location: "Cairo, Egypt",
   coordinates: "30.0444° N, 31.2357° E",
-  experience: "3+ years",
-  email: "hello@ahmedkarem.dev",
+  email: "ahmedkaremofficial@gmail.com",
+  phone: "+20 112 414 5507",
+  phoneHref: "+201124145507",
   education: {
-    field: "Geographic Information Systems (GIS)",
     school: "Faculty of Arts, Tanta University",
     year: "2019",
   },
@@ -56,6 +56,17 @@ export const SKILLS: readonly Skill[] = [
   { name: "TypeScript", line: "Typed, predictable, safer code" },
 ] as const;
 
+/** The wider stack: built with, understood, not the daily driver. */
+export const TOOLS: readonly Skill[] = [
+  { name: "Next.js", line: "Routing, server components, deploys — the base XPO runs on." },
+  { name: "Prisma", line: "Typed schema and migrations for XPO's data." },
+  { name: "PostgreSQL", line: "Relational tables, queries and indexes behind XPO." },
+  { name: "Rust", line: "The core of the offline cashier." },
+  { name: "Tauri", line: "Desktop shell for XPO Till: Rust core, web front end." },
+  { name: "Electron", line: "The earlier shell for XPO Till, before the move to Tauri." },
+  { name: "Git", line: "Branches, commits and pushes, every day." },
+] as const;
+
 export interface Milestone {
   year: string;
   title: string;
@@ -65,22 +76,22 @@ export interface Milestone {
 export const MILESTONES: readonly Milestone[] = [
   {
     year: "2019",
-    title: "GIS graduate",
-    line: "Geographic Information Systems, Faculty of Arts, Tanta University.",
+    title: "Graduated",
+    line: "Faculty of Arts, Tanta University.",
   },
   {
     year: "2022",
-    title: "Frontend, full focus",
-    line: "Started shipping interfaces with HTML, CSS, JavaScript and React.",
+    title: "Building for the web",
+    line: "Started writing interfaces with HTML, CSS, JavaScript and React.",
   },
   {
     year: "Now",
-    title: "3+ years in",
-    line: "25, based in Cairo, building thoughtful products for the web.",
+    title: "Shipping a real product",
+    line: "25, based in Cairo. XPO runs in a working internet cafe, and I am open to remote work.",
   },
 ] as const;
 
-export type PreviewKind = "grid" | "souq" | "type";
+export type PreviewKind = "xpo" | "till" | "site";
 
 export interface Project {
   id: string;
@@ -99,64 +110,67 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
-    id: "nile-grid",
+    id: "xpo",
     index: "01",
-    title: "Nile Grid",
-    kicker: "Geospatial data, made legible",
-    year: "2025",
-    kind: "Independent concept",
+    title: "XPO",
+    kicker: "Software for internet cafes",
+    year: "2026",
+    kind: "Product",
     accent: "#62DCC9",
     summary:
-      "A responsive dashboard that lets anyone explore Egypt's governorates and open geodata without a GIS degree.",
+      "Management software for internet cafes and gaming lounges: devices, sessions, shifts, sales and staff — in Arabic and English.",
     brief:
-      "Open geodata is rich but hostile to non-specialists. The brief: make it feel like a map you want to touch, and keep every number behind it readable.",
+      "An internet cafe runs on timers, shifts and small money decisions. The brief: one system a cashier can run at two in the morning, in Arabic or English, across several branches at once.",
     build: [
-      "Designed a split map-and-data view that collapses gracefully to a single column on phones.",
-      "Built a typed data layer and accessible table fallback for the visual map.",
-      "Drew the map in SVG with keyboard-focusable regions and motion that respects reduced-motion settings.",
+      "Bilingual Arabic and English with real RTL — every screen, form and receipt flips, not just the text.",
+      "Multi-branch accounts: each branch keeps its own devices, sessions, shifts and staff.",
+      "Devices and sessions, shifts, reporting, point of sale, cameras, and roles for the owner, the shop owner and the employee.",
+      "Subscription plans, trials and renewals, so a shop can sign up and start without me.",
     ],
-    stack: ["React", "TypeScript", "Tailwind", "SVG"],
-    preview: "grid",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    preview: "xpo",
   },
   {
-    id: "souq",
+    id: "xpo-till",
     index: "02",
-    title: "Souq",
-    kicker: "A storefront with a pulse",
-    year: "2025",
-    kind: "Independent concept",
+    title: "XPO Till",
+    kicker: "The cashier that works offline",
+    year: "2026",
+    kind: "Product",
     accent: "#F4B25E",
     summary:
-      "A storefront for small Egyptian makers: warm, quick to browse and just as quick on a slow connection.",
+      "The offline-first cashier for XPO: a Windows desktop app that keeps taking sessions and sales with no internet, then syncs when the line comes back.",
     brief:
-      "Marketplaces show everything and tell you nothing. This concept puts a maker and three honest details in front of every product.",
+      "A cafe loses money the moment the connection drops and the till stops. The brief: a cashier that never waits for the network, and a licence tied to the machine it runs on.",
     build: [
-      "Prototyped filters, quick-view and cart as a small, typed state machine instead of scattered booleans.",
-      "Used responsive image loading, skeleton states and optimistic cart updates.",
-      "Kept the checkout path fully keyboard-operable and announced changes with live regions.",
+      "Rust core inside a Tauri shell: a small native app, not a browser tab.",
+      "Local-first data — sessions and sales are written on the machine and reconciled with the server when it reconnects.",
+      "Per-device licensing, so a till copy cannot be carried to another machine.",
+      "One screen a cashier can learn in a shift: start, stop, extend, take payment.",
     ],
-    stack: ["React", "TypeScript", "Tailwind", "JavaScript"],
-    preview: "souq",
+    stack: ["Rust", "Tauri", "TypeScript"],
+    preview: "till",
   },
   {
-    id: "khatt",
+    id: "portfolio",
     index: "03",
-    title: "Khatt",
-    kicker: "Type is a playground",
+    title: "This portfolio",
+    kicker: "A page you fly through",
     year: "2026",
-    kind: "Independent concept",
+    kind: "This site",
     accent: "#FF8E7C",
     summary:
-      "A small playground for Latin and Arabic letterforms: tweak, compare, share. Built for designers who think with their hands.",
+      "A one-page portfolio you fly through: a scroll-driven camera over a hand-drawn Cairo skyline, every scene drawn as SVG in React.",
     brief:
-      "Variable fonts hide their personality in tiny panels. The brief: make the act of tuning type feel physical, and make every state shareable by URL.",
+      "Most portfolios are a list of cards. The brief: make the page itself the proof — a world you move through, that still reads well on a phone and from a keyboard.",
     build: [
-      "Built controlled sliders that drive live type axes and keep layout perfectly stable while tweaking.",
-      "Made the whole canvas RTL-aware, so Arabic specimens compose naturally rather than mirrored by accident.",
-      "Added shareable URLs and a compare mode, using CSS custom properties for cheap, smooth updates.",
+      "One continuous panorama drawn as inline SVG: no images, no canvas, no assets to load.",
+      "Scroll position drives a camera along a curve, with a fitted view for every stop on phones.",
+      "Accessible underneath the spectacle: skip link, real headings, inert off-screen scenes, reduced motion respected.",
+      "Ships as one self-contained HTML file.",
     ],
-    stack: ["React", "TypeScript", "CSS", "Tailwind"],
-    preview: "type",
+    stack: ["React", "TypeScript", "Tailwind", "SVG"],
+    preview: "site",
   },
 ] as const;
 
@@ -168,5 +182,5 @@ export const MARQUEE_WORDS = [
   "React",
   "TypeScript",
   "Tailwind",
-  "GIS to GUI",
+  "RTL interfaces",
 ] as const;

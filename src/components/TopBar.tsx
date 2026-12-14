@@ -156,6 +156,9 @@ export default function TopBar() {
               {PROFILE.email}
               <ArrowUpRight />
             </a>
+            <a className="mobile-menu__mail mobile-menu__mail--phone" href={`tel:${PROFILE.phoneHref}`}>
+              {PROFILE.phone}
+            </a>
             <p>
               {PROFILE.role} · {PROFILE.location}
             </p>
