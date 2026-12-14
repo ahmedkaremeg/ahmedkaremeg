@@ -644,7 +644,7 @@ p {
 .tool-group {
   width: 100%;
   max-width: 480px;
-  margin: 18px 0 0;
+  margin: 14px 0 0;
 }
 .tool-group__label {
   display: flex;
@@ -666,18 +666,18 @@ p {
 }
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 0 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .tool-list li {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
+  grid-template-columns: 68px minmax(0, 1fr);
   align-items: baseline;
   gap: 8px;
-  padding: 6px 0;
+  padding: 5px 0;
   border-bottom: 1px dashed rgba(247, 234, 213, 0.08);
 }
 .tool-name {
@@ -688,8 +688,9 @@ p {
 }
 .tool-line {
   font-family: var(--font-mono);
-  font-size: 8.4px;
-  line-height: 1.5;
+  font-size: 8.2px;
+  line-height: 1.45;
+  white-space: nowrap;
   color: rgba(218, 226, 238, 0.44);
 }
 

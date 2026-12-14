@@ -58,13 +58,13 @@ export const SKILLS: readonly Skill[] = [
 
 /** The wider stack: built with, understood, not the daily driver. */
 export const TOOLS: readonly Skill[] = [
-  { name: "Next.js", line: "Routing, server components, deploys — the base XPO runs on." },
-  { name: "Prisma", line: "Typed schema and migrations for XPO's data." },
-  { name: "PostgreSQL", line: "Relational tables, queries and indexes behind XPO." },
-  { name: "Rust", line: "The core of the offline cashier." },
-  { name: "Tauri", line: "Desktop shell for XPO Till: Rust core, web front end." },
-  { name: "Electron", line: "The earlier shell for XPO Till, before the move to Tauri." },
-  { name: "Git", line: "Branches, commits and pushes, every day." },
+  { name: "Next.js", line: "App router, server deploys" },
+  { name: "Prisma", line: "Typed schema, migrations" },
+  { name: "PostgreSQL", line: "Tables, queries, indexes" },
+  { name: "Rust", line: "The core of the offline till" },
+  { name: "Tauri", line: "Desktop shell for the till" },
+  { name: "Electron", line: "The earlier till shell" },
+  { name: "Git", line: "Branches and commits daily" },
 ] as const;
 
 export interface Milestone {

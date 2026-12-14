@@ -271,9 +271,8 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         A small arsenal, <em>deeply used.</em>
       </h2>
       <p className="copy-body">
-        Six tools I reach for every day, from semantic markup to typed component
-        systems. Below them, the rest of the stack I&apos;ve built with and can pick
-        up without ceremony.
+        Six tools I reach for every day, and the rest of the stack I&apos;ve built
+        with and can pick up without ceremony.
       </p>
       <ul className="skill-list" aria-label="Core skills">
         {SKILLS.map((skill, i) => (
