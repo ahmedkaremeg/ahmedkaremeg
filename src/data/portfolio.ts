@@ -180,6 +180,7 @@ export const PROJECTS: readonly Project[] = [
       "Most small shops here sell through Instagram and a phone number. The brief: give them a real storefront they can edit themselves, pages, products and colours, and keep the orders and the cash-on-delivery flow in the same place.",
     build: [
       "A drag-and-drop editor with 17 widgets for pages, products, menus and footers, so a shop owner builds the storefront without touching code.",
+      "A real backend: serverless functions on Vercel and Prisma Postgres, so a store someone creates, its products and its orders are still there tomorrow.",
       "Arabic and English with real RTL and a switchable currency: one store, both audiences, every page flipping the right way.",
       "Three dashboards on one account: the platform follows every store and plan, the merchant runs orders and products, the customer follows their order.",
       "Cash-on-delivery checkout, because that is how most of these shops get paid.",

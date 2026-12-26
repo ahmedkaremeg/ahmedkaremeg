@@ -119,6 +119,9 @@ export function WorldDefs() {
       <clipPath id="sw-screen-3">
         <rect x="-90" y="-55" width="180" height="110" rx="4" />
       </clipPath>
+      <clipPath id="sw-screen-4">
+        <rect x="-90" y="-55" width="180" height="110" rx="4" />
+      </clipPath>
     </defs>
   );
 }
@@ -956,12 +959,13 @@ export function JourneyArt() {
 /* ================================================================== */
 
 const SCREEN_DEFS = [
-  { key: "grid", cx: -197, cy: -262, w: 190, h: 120, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / XPO", meta: "NEXT.JS · PRISMA · POSTGRES" },
-  { key: "souq", cx: 48, cy: -238, w: 200, h: 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / XPO TILL", meta: "RUST · TAURI" },
-  { key: "type", cx: 291, cy: -276, w: 190, h: 120, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "04 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
+  { key: "grid", cx: -223, cy: -258, w: 184, h: 112, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / XPO", meta: "NEXT.JS · PRISMA · POSTGRES" },
+  { key: "souq", cx: -19, cy: -238, w: 200, h: 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / XPO TILL", meta: "RUST · TAURI" },
+  { key: "store", cx: 185, cy: -268, w: 184, h: 112, rot: -1.4, clip: "sw-screen-4", accent: GOLD, label: "03 / DEKKANI", meta: "REACT · PRISMA · POSTGRES" },
+  { key: "type", cx: 381, cy: -246, w: 184, h: 112, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "04 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
 ] as const;
 
-function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
+function ScreenArt({ kind }: { kind: "grid" | "souq" | "store" | "type" }) {
   if (kind === "grid") {
     const mapBars = [30, 22, 38, 18, 28];
     return (
@@ -1086,6 +1090,72 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
     );
   }
 
+  if (kind === "store") {
+    return (
+      <>
+        <rect x="-90" y="-55" width="180" height="110" fill="#F4E7D3" />
+        <rect x="-90" y="-55" width="26" height="110" fill="#0E242C" />
+        {[0, 1, 2, 3].map((i) => (
+          <g key={i}>
+            <rect x="-85" y={-46 + i * 15} width="16" height="11" rx="2.4" fill="#16323D" stroke="#1B3C49" strokeWidth="0.6" />
+            <rect x="-81" y={-42.6 + i * 15} width="8" height="1.8" rx="0.9" fill={i === 0 ? TEAL : "#3E5F6C"} />
+            <rect x="-81" y={-39.4 + i * 15} width="5.4" height="1.6" rx="0.8" fill="#2E4C57" />
+          </g>
+        ))}
+
+        <rect x="-64" y="-55" width="154" height="13" fill="#1C1420" />
+        <text x="-58" y="-45.4" className="w-serif" fontSize="7.6" letterSpacing="0.5" fill={CREAM}>
+          AL HARA
+        </text>
+        {[2, 15].map((x) => (
+          <rect key={x} x={x} y="-49.6" width="9" height="1.8" rx="0.9" fill="#8C7B72" opacity="0.8" />
+        ))}
+        <rect x="58" y="-51" width="24" height="6" rx="3" fill={GOLD} />
+        <text x="70" y="-46.6" textAnchor="middle" className="w-mono" fontSize="3.4" fill="#1C1420">
+          EN
+        </text>
+
+        <text x="-58" y="-26" className="w-serif" fontSize="10.5" fill="#241B12">
+          Fresh roasted,
+        </text>
+        <text x="-58" y="-15" className="w-serif" fontSize="10.5" fontStyle="italic" fill="#A2563B">
+          every week.
+        </text>
+        <rect x="-58" y="-9" width="32" height="7.5" rx="3.75" fill="#1C1420" />
+        <text x="-42" y="-3.6" textAnchor="middle" className="w-mono" fontSize="3.2" fill={GOLD}>
+          SHOP NOW
+        </text>
+
+        <rect x="24" y="-27" width="56" height="12" rx="6" fill="#1C1420" />
+        <circle cx="32" cy="-21" r="2.8" fill="none" stroke={TEAL} strokeWidth="0.8" />
+        <path d="M 30.8 -21 L 31.9 -19.9 L 33.8 -22.1" fill="none" stroke={TEAL} strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="37.5" y="-19.2" className="w-mono" fontSize="3" letterSpacing="0.3" fill={CREAM}>
+          CASH ON DELIVERY
+        </text>
+
+        {[
+          { x: -58, fill: "#F2D2A8", ink: "#C2683F" },
+          { x: -21, fill: "#D9E6E0", ink: "#3D7A78" },
+          { x: 16, fill: "#E9D2D0", ink: "#B6564E" },
+          { x: 53, fill: "#EFE3C8", ink: "#8C6A3C" },
+        ].map((card) => (
+          <g key={card.x}>
+            <rect x={card.x} y="6" width="34" height="40" rx="2.4" fill="#FFF9EE" stroke="#E5D3BC" strokeWidth="0.6" />
+            <rect x={card.x + 2.6} y="8.6" width="28.8" height="18" rx="1.6" fill={card.fill} />
+            <circle cx={card.x + 17} cy="17.6" r="5" fill={card.ink} opacity="0.9" />
+            <circle cx={card.x + 17} cy="17.6" r="2" fill="#F4E7D3" opacity="0.55" />
+            <rect x={card.x + 2.6} y="30" width="18" height="1.8" rx="0.9" fill="#3D2E2E" />
+            <text x={card.x + 2.6} y="41" className="w-mono" fontSize="3.4" fill="#5A3F2E">
+              EGP 320
+            </text>
+          </g>
+        ))}
+
+        <rect x="-58" y="50" width="140" height="2" rx="1" fill="#D8C4A8" />
+      </>
+    );
+  }
+
   return (
     <>
       <rect x="-95" y="-60" width="190" height="120" fill="#1A1024" />
@@ -1156,7 +1226,7 @@ export function GalleryArt() {
       <ellipse cx="60" cy="-28" rx="380" ry="128" fill="url(#sw-teal-glow)" opacity="0.24" />
 
       {/* orbit */}
-      <ellipse cx="48" cy="-244" rx="288" ry="162" fill="none" stroke={TEAL} strokeOpacity="0.12" strokeWidth="1.1" strokeDasharray="2 10" transform="rotate(-7 48 -244)" />
+      <ellipse cx="53" cy="-244" rx="400" ry="162" fill="none" stroke={TEAL} strokeOpacity="0.12" strokeWidth="1.1" strokeDasharray="2 10" transform="rotate(-7 53 -244)" />
 
       {/* suspension lines */}
       {SCREEN_DEFS.map((screen) => (
@@ -1175,7 +1245,7 @@ export function GalleryArt() {
       {SCREEN_DEFS.map((screen) => (
         <g key={screen.key}>
           <ellipse cx={screen.cx} cy={screen.cy + screen.h / 2 + 20} rx={screen.w * 0.46} ry="10" fill={screen.accent} opacity="0.13" />
-          <ellipse cx={screen.cx} cy={screen.cy} rx={screen.w * 0.62} ry={screen.h * 0.7} fill={screen.accent} opacity="0.09" />
+          <ellipse cx={screen.cx} cy={screen.cy} rx={screen.w * 0.5} ry={screen.h * 0.6} fill={screen.accent} opacity="0.08" />
           <text x={screen.cx} y={screen.cy - screen.h / 2 - 13} textAnchor="middle" className="w-mono" fontSize="8.4" letterSpacing="1.5" fill={screen.accent} opacity="0.92">
             {screen.label}
           </text>
@@ -1208,7 +1278,7 @@ export function GalleryArt() {
       <Sparkle x={-120} y={-404} r={4.8} opacity={0.55} />
       <Sparkle x={110} y={-438} r={6.2} color={GOLD} opacity={0.55} />
       <Sparkle x={356} y={-408} r={4} color={TEAL} opacity={0.55} />
-      <Sparkle x={-352} y={-334} r={3.4} color={CORAL} opacity={0.5} />
+      <Sparkle x={-430} y={-384} r={3.4} color={CORAL} opacity={0.5} />
     </g>
   );
 }
