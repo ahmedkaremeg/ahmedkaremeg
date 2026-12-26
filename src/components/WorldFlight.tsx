@@ -277,9 +277,9 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
       </h2>
       <p className="copy-body">
         I&apos;m Ahmed Karem, 25, based in Cairo. I studied at the Faculty of Arts at
-        Tanta University and graduated in 2019, then taught myself to build for the
-        web. Today I design and ship the whole thing: XPO, the cashier that goes
-        with it, and the page you&apos;re flying through.
+        Tanta University, graduated in {PROFILE.education.year}, and taught myself to
+        build for the web. Today I design and ship the whole thing: XPO, the cashier
+        that goes with it, Dekkani, and the page you&apos;re flying through.
       </p>
       <dl className="copy-facts">
         <div>
@@ -288,7 +288,7 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         </div>
         <div>
           <dt>Graduated</dt>
-          <dd>2019</dd>
+          <dd>{PROFILE.education.year}</dd>
         </div>
         <div>
           <dt>Based in</dt>
@@ -362,8 +362,9 @@ const COPY_CONTENT: Record<SceneId, ReactNode> = {
         Built to be used, <em>not just admired.</em>
       </h2>
       <p className="copy-body">
-        Three things I designed and built: the system, its offline cashier, and
-        this page — each one designed and coded end to end.
+        Four things I designed and built: the system, its offline cashier, a store
+        platform for Egyptian shops, and this page. Each one designed and coded end
+        to end.
       </p>
       <ul className="work-list" aria-label="Selected projects">
         {PROJECTS.map((project) => (

@@ -37,7 +37,7 @@ export const PROFILE = {
   phoneHref: "+201124145507",
   education: {
     school: "Faculty of Arts, Tanta University",
-    year: "2019",
+    year: "2023",
   },
   stack: ["HTML", "JavaScript", "CSS", "Tailwind", "React", "TypeScript"],
 } as const;
@@ -87,14 +87,14 @@ export interface Milestone {
 
 export const MILESTONES: readonly Milestone[] = [
   {
-    year: "2019",
-    title: "Graduated",
-    line: "Faculty of Arts, Tanta University.",
-  },
-  {
     year: "2022",
     title: "Building for the web",
     line: "Started writing interfaces with HTML, CSS, JavaScript and React.",
+  },
+  {
+    year: "2023",
+    title: "Graduated",
+    line: "Faculty of Arts, Tanta University.",
   },
   {
     year: "Now",
@@ -103,7 +103,7 @@ export const MILESTONES: readonly Milestone[] = [
   },
 ] as const;
 
-export type PreviewKind = "xpo" | "till" | "site";
+export type PreviewKind = "xpo" | "till" | "dekkani" | "site";
 
 export interface Project {
   id: string;
@@ -117,6 +117,8 @@ export interface Project {
   brief: string;
   build: readonly string[];
   stack: readonly string[];
+  /** Public link, only where the site itself is live and confirmed. */
+  href?: string;
   preview: PreviewKind;
 }
 
@@ -164,8 +166,30 @@ export const PROJECTS: readonly Project[] = [
     preview: "till",
   },
   {
-    id: "portfolio",
+    id: "dekkani",
     index: "03",
+    title: "Dekkani",
+    kicker: "Online stores for Egyptian merchants",
+    year: "2026",
+    kind: "Product",
+    accent: "#F4B25E",
+    href: "https://dekkani.vercel.app",
+    summary:
+      "An online store platform for small shops in Egypt: a storefront the owner builds in a drag-and-drop editor, in Arabic or English, with orders paid cash on delivery.",
+    brief:
+      "Most small shops here sell through Instagram and a phone number. The brief: give them a real storefront they can edit themselves, pages, products and colours, and keep the orders and the cash-on-delivery flow in the same place.",
+    build: [
+      "A drag-and-drop editor with 17 widgets for pages, products, menus and footers, so a shop owner builds the storefront without touching code.",
+      "Arabic and English with real RTL and a switchable currency: one store, both audiences, every page flipping the right way.",
+      "Three dashboards on one account: the platform follows every store and plan, the merchant runs orders and products, the customer follows their order.",
+      "Cash-on-delivery checkout, because that is how most of these shops get paid.",
+    ],
+    stack: ["React", "TypeScript", "Vite"],
+    preview: "dekkani",
+  },
+  {
+    id: "portfolio",
+    index: "04",
     title: "This portfolio",
     kicker: "A page you fly through",
     year: "2026",

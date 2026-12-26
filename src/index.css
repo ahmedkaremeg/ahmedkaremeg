@@ -1547,8 +1547,11 @@ p {
 .project-card--till {
   grid-column: span 5;
 }
+.project-card--dekkani {
+  grid-column: span 5;
+}
 .project-card--site {
-  grid-column: span 12;
+  grid-column: span 7;
 }
 .project-card.reveal {
   transition:
@@ -1638,6 +1641,19 @@ p {
 }
 .project-meta span:nth-child(2n) {
   color: rgba(244, 178, 94, 0.55);
+}
+.project-meta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid rgba(244, 178, 94, 0.45);
+  color: rgba(244, 178, 94, 0.85);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.project-meta__link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
 }
 .project-card__heading {
   display: flex;
@@ -2242,6 +2258,7 @@ p {
   }
   .project-card--xpo,
   .project-card--till,
+  .project-card--dekkani,
   .project-card--site {
     grid-column: span 12;
   }

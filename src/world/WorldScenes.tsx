@@ -930,8 +930,8 @@ export function JourneyArt() {
         </g>
       </g>
 
-      <JourneyTotem x={-406} top={-312} year="2019" caption="TANTA UNIVERSITY" accent={GOLD} icon="cap" />
-      <JourneyTotem x={-148} top={-336} year="2022" caption="THE WEB" accent={TEAL} icon="code" />
+      <JourneyTotem x={-406} top={-312} year="2022" caption="THE WEB" accent={TEAL} icon="code" />
+      <JourneyTotem x={-148} top={-336} year="2023" caption="TANTA UNIVERSITY" accent={GOLD} icon="cap" />
       <JourneyTotem x={124} top={-366} year="NOW" caption="XPO LIVE" accent={CORAL} icon="arrow" />
 
       <Palm x={-512} scale={0.9} flip />
@@ -958,7 +958,7 @@ export function JourneyArt() {
 const SCREEN_DEFS = [
   { key: "grid", cx: -197, cy: -262, w: 190, h: 120, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / XPO", meta: "NEXT.JS · PRISMA · POSTGRES" },
   { key: "souq", cx: 48, cy: -238, w: 200, h: 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / XPO TILL", meta: "RUST · TAURI" },
-  { key: "type", cx: 291, cy: -276, w: 190, h: 120, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "03 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
+  { key: "type", cx: 291, cy: -276, w: 190, h: 120, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "04 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
 ] as const;
 
 function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
@@ -1094,7 +1094,7 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "type" }) {
         <circle key={cx} cx={cx} cy="-54" r="1.4" fill={[CORAL, CREAM, "#8F7C9B"][i]} opacity="0.8" />
       ))}
       <text x="64" y="-52" className="w-mono" fontSize="5" letterSpacing="1.4" fill={MUTE}>
-        PORTFOLIO / 03
+        PORTFOLIO / 04
       </text>
       <text x="-68" y="22" className="w-serif" fontSize="66" fill={CREAM}>
         AK

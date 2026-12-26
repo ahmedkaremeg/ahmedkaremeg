@@ -259,6 +259,158 @@ function ProjectPreview({ kind }: { kind: PreviewKind }) {
     );
   }
 
+  if (kind === "dekkani") {
+    return (
+      <svg className="project-preview" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect width="640" height="420" fill="#08131A" />
+        <rect width="640" height="46" fill="#0B212C" />
+        {[26, 44, 62].map((cx, i) => (
+          <circle key={cx} cx={cx} cy="23" r="4.6" fill={["#FF8E7C", "#F4B25E", "#62DCC9"][i]} opacity="0.9" />
+        ))}
+        <rect x="92" y="15" width="214" height="16" rx="8" fill="#123441" />
+        <circle cx="107" cy="23" r="3.6" fill="#62DCC9" opacity="0.7" />
+        <text x="118" y="26" className="w-mono" fontSize="7" letterSpacing="1" fill="#9BD8CE" opacity="0.85">
+          DEKKANI / STORE EDITOR
+        </text>
+        <rect x="508" y="13" width="46" height="20" rx="10" fill="#123441" />
+        <text x="531" y="27" textAnchor="middle" className="w-mono" fontSize="7" letterSpacing="1" fill="#F7EAD5">
+          AR / EN
+        </text>
+        <rect x="566" y="13" width="58" height="20" rx="10" fill="#62DCC9" />
+        <text x="595" y="27" textAnchor="middle" className="w-mono" fontSize="7" fontWeight="700" letterSpacing="1" fill="#08131A">
+          PUBLISH
+        </text>
+
+        {/* widget palette */}
+        <rect x="0" y="46" width="96" height="374" fill="#0A1F28" />
+        <line x1="96" y1="46" x2="96" y2="420" stroke="#16323D" />
+        <text x="16" y="72" className="w-mono" fontSize="6.4" letterSpacing="1.4" fill="#6E8C98">
+          WIDGETS
+        </text>
+        {[0, 1, 2, 3].map((row) =>
+          [0, 1].map((col) => (
+            <g key={`${row}-${col}`} transform={`translate(${14 + col * 40} ${84 + row * 38})`}>
+              <rect width="32" height="28" rx="7" fill="#0F2C36" stroke="#1B3C49" />
+              <rect x="8" y="8" width="16" height="4" rx="2" fill={row === 0 && col === 0 ? "#62DCC9" : "#3E5F6C"} />
+              <rect x="8" y="15" width="11" height="3" rx="1.5" fill="#2E4C57" />
+              <rect x="8" y="20" width="14" height="3" rx="1.5" fill="#2E4C57" />
+            </g>
+          )),
+        )}
+
+        {/* drag ghost from the palette onto the canvas */}
+        <path d="M 90 104 C 118 116 126 150 140 186" fill="none" stroke="#F4B25E" strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="3 4" />
+        <rect x="132" y="176" width="34" height="24" rx="5" fill="#F4B25E" opacity="0.22" stroke="#F4B25E" strokeOpacity="0.6" strokeDasharray="3 3" />
+
+        {/* the storefront being built */}
+        <rect x="112" y="62" width="386" height="344" rx="8" fill="#F4E7D3" />
+        <rect x="112" y="62" width="386" height="40" rx="8" fill="#1C1420" />
+        <rect x="112" y="94" width="386" height="8" fill="#1C1420" />
+        <text x="128" y="88" className="w-serif" fontSize="15" letterSpacing="1" fill="#F7EAD5">
+          AL HARA
+        </text>
+        {[190, 214, 238].map((x) => (
+          <rect key={x} x={x} y="77" width="22" height="4" rx="2" fill="#8C7B72" opacity="0.7" />
+        ))}
+        <circle cx="468" cy="80" r="7" fill="none" stroke="#F7EAD5" strokeOpacity="0.55" />
+        <circle cx="476" cy="74" r="3" fill="#F4B25E" />
+
+        <text x="128" y="132" className="w-serif" fontSize="23" fill="#241B12">
+          Fresh roasted,
+        </text>
+        <text x="128" y="158" className="w-serif" fontSize="23" fontStyle="italic" fill="#A2563B">
+          every week.
+        </text>
+        <rect x="128" y="172" width="82" height="19" rx="9.5" fill="#1C1420" />
+        <text x="169" y="185" textAnchor="middle" className="w-mono" fontSize="6" letterSpacing="1.2" fill="#F4B25E">
+          SHOP NOW
+        </text>
+        <rect x="386" y="126" width="98" height="65" rx="6" fill="#E3CDB0" />
+        <circle cx="435" cy="158" r="17" fill="#8C5A3C" />
+        <circle cx="435" cy="158" r="8" fill="#F4E7D3" opacity="0.5" />
+
+        {[
+          { x: 128, fill: "#F2D2A8", accent: "#C2683F" },
+          { x: 258, fill: "#D9E6E0", accent: "#3D7A78" },
+          { x: 388, fill: "#E9D2D0", accent: "#B6564E" },
+        ].map((card) => (
+          <g key={card.x}>
+            <rect x={card.x} y="212" width="96" height="104" rx="6" fill="#FFF9EE" stroke="#E5D3BC" />
+            <rect x={card.x + 6} y="218" width="84" height="50" rx="4" fill={card.fill} />
+            <circle cx={card.x + 48} cy="243" r="14" fill={card.accent} opacity="0.85" />
+            <circle cx={card.x + 48} cy="243" r="6" fill="#F4E7D3" opacity="0.55" />
+            <rect x={card.x + 6} y="276" width="56" height="4" rx="2" fill="#3D2E2E" />
+            <rect x={card.x + 6} y="285" width="38" height="3" rx="1.5" fill="#8B7A72" />
+            <text x={card.x + 6} y="304" className="w-mono" fontSize="7" fill="#5A3F2E">
+              EGP 320
+            </text>
+            <circle cx={card.x + 80} cy="300" r="6" fill="#1C1420" />
+            <path d={`M ${card.x + 77} 300 L ${card.x + 83} 300 M ${card.x + 80} 297 L ${card.x + 80} 303`} stroke="#F4B25E" strokeWidth="1" strokeLinecap="round" />
+          </g>
+        ))}
+
+        <rect x="128" y="336" width="176" height="26" rx="13" fill="#1C1420" opacity="0.9" />
+        <circle cx="143" cy="349" r="6.5" fill="none" stroke="#62DCC9" strokeWidth="1.4" />
+        <path d="M 140 349 L 142.4 351.6 L 146.4 346.6" fill="none" stroke="#62DCC9" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="156" y="352" className="w-mono" fontSize="6.6" letterSpacing="1" fill="#F7EAD5">
+          CASH ON DELIVERY
+        </text>
+        <rect x="128" y="372" width="120" height="4" rx="2" fill="#D8C4A8" />
+        <rect x="128" y="382" width="86" height="4" rx="2" fill="#D8C4A8" />
+
+        {/* inspector */}
+        <rect x="504" y="46" width="136" height="374" fill="#0A1C24" />
+        <line x1="504" y1="46" x2="504" y2="420" stroke="#16323D" />
+        <text x="520" y="72" className="w-mono" fontSize="6.4" letterSpacing="1.4" fill="#6E8C98">
+          THEME
+        </text>
+        {["#62DCC9", "#F4B25E", "#FF8E7C", "#F7EAD5"].map((fill, i) => (
+          <g key={fill}>
+            <circle cx={532 + i * 26} cy="94" r="9" fill={fill} opacity={i === 1 ? 1 : 0.55} />
+            {i === 1 ? <circle cx={532 + i * 26} cy="94" r="13" fill="none" stroke="#F4B25E" strokeOpacity="0.5" /> : null}
+          </g>
+        ))}
+        <text x="520" y="128" className="w-mono" fontSize="6.4" letterSpacing="1.4" fill="#6E8C98">
+          FONT
+        </text>
+        {[0, 1].map((row) => (
+          <g key={row}>
+            <rect x="520" y={138 + row * 22} width="104" height="16" rx="5" fill="#0F2C36" stroke={row === 0 ? "#62DCC9" : "#1B3C49"} strokeOpacity={row === 0 ? 0.6 : 1} />
+            <rect x="527" y={144 + row * 22} width={row === 0 ? 44 : 34} height="4" rx="2" fill={row === 0 ? "#9BD8CE" : "#3E5F6C"} />
+          </g>
+        ))}
+        <text x="520" y="200" className="w-mono" fontSize="6.4" letterSpacing="1.4" fill="#6E8C98">
+          RTL
+        </text>
+        <rect x="584" y="188" width="40" height="17" rx="8.5" fill="#10323D" stroke="#62DCC9" strokeOpacity="0.5" />
+        <circle cx="612" cy="196.5" r="6" fill="#62DCC9" />
+        <text x="520" y="234" className="w-mono" fontSize="6.4" letterSpacing="1.4" fill="#6E8C98">
+          CURRENCY
+        </text>
+        <rect x="520" y="244" width="104" height="16" rx="5" fill="#0F2C36" stroke="#1B3C49" />
+        <text x="527" y="255" className="w-mono" fontSize="6" fill="#9BD8CE">
+          EGP
+        </text>
+        <text x="610" y="255" textAnchor="end" className="w-mono" fontSize="6" fill="#3E5F6C">
+          v
+        </text>
+        <rect x="520" y="286" width="104" height="1" fill="#16323D" />
+        <text x="520" y="306" className="w-mono" fontSize="6.4" letterSpacing="1.4" fill="#6E8C98">
+          DASHBOARDS
+        </text>
+        {["PLATFORM", "MERCHANT", "CUSTOMER"].map((label, i) => (
+          <g key={label}>
+            <rect x="520" y={314 + i * 22} width="104" height="16" rx="5" fill="#0F2C36" stroke="#1B3C49" />
+            <circle cx="530" cy={322 + i * 22} r="2.6" fill={["#62DCC9", "#F4B25E", "#FF8E7C"][i]} />
+            <text x="539" y={325 + i * 22} className="w-mono" fontSize="5.6" letterSpacing="0.6" fill="#8FA3BD">
+              {label}
+            </text>
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
   return (
     <svg className="project-preview" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <rect width="640" height="420" fill="#050810" />
@@ -397,7 +549,7 @@ export default function Archive() {
           <div className="archive-hero__side">
             <p>
               A frontend developer in Cairo, an eye for interfaces people actually
-              enjoy using, and a product running in a real cafe. Here is how three
+              enjoy using, and a product running in a real cafe. Here is how four
               of those ideas took shape — design and code, all mine.
             </p>
             <div className="archive-hero__actions">
@@ -434,6 +586,15 @@ export default function Archive() {
                     <span>{project.year}</span>
                     <span aria-hidden="true">/</span>
                     <span>{project.kind}</span>
+                    {project.href ? (
+                      <>
+                        <span aria-hidden="true">/</span>
+                        <a className="project-meta__link" href={project.href} target="_blank" rel="noreferrer">
+                          Live site
+                          <ArrowUpRight size={9} />
+                        </a>
+                      </>
+                    ) : null}
                   </p>
                   <div className="project-card__heading">
                     <h3 className="project-title">{project.title}</h3>
@@ -529,7 +690,7 @@ export default function Archive() {
             <article className={`path-card path-card--education reveal${rv("path-edu")}`} data-reveal="path-edu" style={{ transitionDelay: "90ms" }}>
               <p className="path-card__label">Education</p>
               <p className="path-card__stat">
-                2019
+                {PROFILE.education.year}
                 <span>graduated</span>
               </p>
               <h3>{PROFILE.education.school}</h3>
