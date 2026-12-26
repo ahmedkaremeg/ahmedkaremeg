@@ -35,7 +35,7 @@ const WIDE_BREAKPOINT = 860;
  * to the viewport: the camera pulls back just far enough for that scene's
  * silhouette to fit the screen width (world units shown edge to edge).
  */
-const PHONE_FIT = [760, 820, 860, 940, 800, 860] as const;
+const PHONE_FIT = [760, 820, 860, 940, 900, 860] as const;
 
 /** World-space anchors and camera poses for each of the six stops. */
 const CAMERA_CONFIG = [

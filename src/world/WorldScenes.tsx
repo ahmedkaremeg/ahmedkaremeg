@@ -114,7 +114,7 @@ export function WorldDefs() {
         <rect x="-90" y="-55" width="180" height="110" rx="4" />
       </clipPath>
       <clipPath id="sw-screen-2">
-        <rect x="-95" y="-57.5" width="190" height="115" rx="4" />
+        <rect x="-98" y="-60.5" width="196" height="121" rx="4" />
       </clipPath>
       <clipPath id="sw-screen-3">
         <rect x="-90" y="-55" width="180" height="110" rx="4" />
@@ -958,11 +958,15 @@ export function JourneyArt() {
 /*  05 — Work: the floating gallery                                    */
 /* ================================================================== */
 
+/**
+ * Each art is drawn in its own design box; sx/sy scale that box into the
+ * screen's clip rect so nothing in a screen is ever cropped by its frame.
+ */
 const SCREEN_DEFS = [
-  { key: "grid", cx: -223, cy: -258, w: 184, h: 112, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / XPO", meta: "NEXT.JS · PRISMA · POSTGRES" },
-  { key: "souq", cx: -19, cy: -238, w: 200, h: 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / XPO TILL", meta: "RUST · TAURI" },
-  { key: "store", cx: 185, cy: -268, w: 184, h: 112, rot: -1.4, clip: "sw-screen-4", accent: GOLD, label: "03 / DEKKANI", meta: "REACT · PRISMA · POSTGRES" },
-  { key: "type", cx: 381, cy: -246, w: 184, h: 112, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "04 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
+  { key: "grid", cx: -252, cy: -258, w: 184, h: 112, sx: 180 / 190, sy: 110 / 120, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / XPO", meta: "NEXT.JS · PRISMA · POSTGRES" },
+  { key: "souq", cx: -48, cy: -238, w: 200, h: 125, sx: 196 / 200, sy: 121 / 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / XPO TILL", meta: "RUST · TAURI" },
+  { key: "store", cx: 156, cy: -268, w: 184, h: 112, sx: 1, sy: 1, rot: -1.4, clip: "sw-screen-4", accent: GOLD, label: "03 / DEKKANI", meta: "REACT · PRISMA · POSTGRES" },
+  { key: "type", cx: 352, cy: -246, w: 184, h: 112, sx: 180 / 190, sy: 110 / 120, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "04 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
 ] as const;
 
 function ScreenArt({ kind }: { kind: "grid" | "souq" | "store" | "type" }) {
@@ -1034,8 +1038,8 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "store" | "type" }) {
         <text x="-90" y="-52.2" className="w-serif" fontSize="10" letterSpacing="1.6" fill={CREAM}>
           XPO TILL
         </text>
-        <rect x="-52" y="-56" width="60" height="6" rx="3" fill="#3A2C34" />
-        <circle cx="-58" cy="-53" r="2" fill={MUTE} />
+        <rect x="-24" y="-56" width="52" height="6" rx="3" fill="#3A2C34" />
+        <circle cx="-30" cy="-53" r="2" fill={MUTE} />
         <circle cx="86" cy="-53.4" r="4" fill="none" stroke={CREAM} strokeOpacity="0.6" strokeWidth="1" />
         <path d="M 82 -49 L 84.6 -49 L 86.6 -42.6 L 89 -42.6" fill="none" stroke={CREAM} strokeOpacity="0.6" strokeWidth="0.9" strokeLinecap="round" />
 
@@ -1163,7 +1167,7 @@ function ScreenArt({ kind }: { kind: "grid" | "souq" | "store" | "type" }) {
       {[-85, -79, -73].map((cx, i) => (
         <circle key={cx} cx={cx} cy="-54" r="1.4" fill={[CORAL, CREAM, "#8F7C9B"][i]} opacity="0.8" />
       ))}
-      <text x="64" y="-52" className="w-mono" fontSize="5" letterSpacing="1.4" fill={MUTE}>
+      <text x="86" y="-52" textAnchor="end" className="w-mono" fontSize="5" letterSpacing="1.4" fill={MUTE}>
         PORTFOLIO / 04
       </text>
       <text x="-68" y="22" className="w-serif" fontSize="66" fill={CREAM}>
@@ -1244,13 +1248,13 @@ export function GalleryArt() {
 
       {SCREEN_DEFS.map((screen) => (
         <g key={screen.key}>
-          <ellipse cx={screen.cx} cy={screen.cy + screen.h / 2 + 20} rx={screen.w * 0.46} ry="10" fill={screen.accent} opacity="0.13" />
+          <ellipse cx={screen.cx} cy={screen.cy + screen.h / 2 + 7} rx={screen.w * 0.46} ry="6" fill={screen.accent} opacity="0.13" />
           <ellipse cx={screen.cx} cy={screen.cy} rx={screen.w * 0.5} ry={screen.h * 0.6} fill={screen.accent} opacity="0.08" />
           <text x={screen.cx} y={screen.cy - screen.h / 2 - 13} textAnchor="middle" className="w-mono" fontSize="8.4" letterSpacing="1.5" fill={screen.accent} opacity="0.92">
             {screen.label}
           </text>
           <line x1={screen.cx - 28} y1={screen.cy - screen.h / 2 - 22} x2={screen.cx + 28} y2={screen.cy - screen.h / 2 - 22} stroke={screen.accent} strokeOpacity="0.3" strokeWidth="1" />
-          <text x={screen.cx} y={screen.cy + screen.h / 2 + 17} textAnchor="middle" className="w-mono" fontSize="6.2" letterSpacing="1" fill={MUTE} opacity="0.85">
+          <text x={screen.cx} y={screen.cy + screen.h / 2 + 22} textAnchor="middle" className="w-mono" fontSize="6.2" letterSpacing="1" fill={MUTE} opacity="0.95">
             {screen.meta}
           </text>
 
@@ -1258,9 +1262,11 @@ export function GalleryArt() {
             <rect x={-screen.w / 2 - 3} y={-screen.h / 2 - 3} width={screen.w + 6} height={screen.h + 6} rx="10" fill="#03070E" opacity="0.6" />
             <rect x={-screen.w / 2} y={-screen.h / 2} width={screen.w} height={screen.h} rx="8" fill="#040B14" stroke={screen.accent} strokeOpacity="0.72" strokeWidth="1.8" />
             <g clipPath={`url(#${screen.clip})`}>
-              <ScreenArt kind={screen.key} />
+              <g transform={`scale(${screen.sx} ${screen.sy})`}>
+                <ScreenArt kind={screen.key} />
+              </g>
             </g>
-            <rect x={-screen.w / 2 + 4} y={-screen.h / 2 + 4} width={screen.w - 8} height="1.2" rx="0.6" fill={CREAM} opacity="0.28" />
+            <rect x={-screen.w / 2 + 4} y={-screen.h / 2 + 1.6} width={screen.w - 8} height="1.2" rx="0.6" fill={CREAM} opacity="0.28" />
             <circle cx={screen.w / 2 - 10} cy={-screen.h / 2 - 1} r="2.4" fill={screen.accent} />
             <rect x={-screen.w / 2 + 10} y={screen.h / 2 - 6} width="26" height="2" rx="1" fill={CREAM} opacity="0.14" />
           </g>
