@@ -185,7 +185,7 @@ export const PROJECTS: readonly Project[] = [
       "Three dashboards on one account: the platform follows every store and plan, the merchant runs orders and products, the customer follows their order.",
       "Cash-on-delivery checkout, because that is how most of these shops get paid.",
     ],
-    stack: ["React", "TypeScript", "Vite"],
+    stack: ["React", "TypeScript", "Vite", "Prisma", "PostgreSQL", "Vercel"],
     preview: "dekkani",
   },
   {
