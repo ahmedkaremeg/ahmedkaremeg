@@ -175,14 +175,15 @@ export const PROJECTS: readonly Project[] = [
     accent: "#F4B25E",
     href: "https://dekkani.vercel.app",
     summary:
-      "A bilingual storefront for a single clothing brand: sixteen pieces across five categories, Arabic and English with real RTL, prices in Egyptian pounds by default and a country switcher for seven more markets, plus a cart and cash-on-delivery checkout.",
+      "A bilingual storefront for a single clothing brand: sixteen pieces across five categories, Arabic and English with real RTL, prices in Egyptian pounds by default and a country switcher for seven more markets. The shopping flow runs on the device, from quick view and compare to an account with order history, points and cashback, and a cash-on-delivery checkout.",
     brief:
       "Clothing here is browsed on a phone, in Arabic, and paid for at the door. The brief: one store that reads natively in both languages, shows the price in the buyer's own currency and ships to their country, and takes the order without a payment gateway in the way.",
     build: [
       "Arabic and English with real RTL: the direction flips through the whole store, not just the words.",
       "Egyptian pounds by default, with a country switcher that changes currency and shipping for Saudi Arabia, the UAE, Kuwait, Qatar, the US, the UK and Germany.",
-      "Sixteen pieces across five categories (coats, dresses, knitwear, abayas, essentials), with sizes written in centimetres so a buyer knows what arrives.",
-      "Cart and cash-on-delivery checkout held on the device, so the store takes an order with no backend behind it.",
+      "A full shopping flow held on the device: buy now or add to cart, a quick-view sheet instead of a page jump, a wishlist, and a compare table for up to four pieces.",
+      "A customer account with order history, points and cashback (one point per 20 EGP, 1% back at the next checkout) and star reviews that show their average on the product card.",
+      "Sixteen pieces across five categories, a discount badge worked out from the old and new price, an out-of-stock state and a dark mode, with no backend behind any of it.",
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind", "Vercel"],
     preview: "dekkani",
