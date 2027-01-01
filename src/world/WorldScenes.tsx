@@ -965,7 +965,7 @@ export function JourneyArt() {
 const SCREEN_DEFS = [
   { key: "grid", cx: -252, cy: -258, w: 184, h: 112, sx: 180 / 190, sy: 110 / 120, rot: -2.5, clip: "sw-screen-1", accent: TEAL, label: "01 / XPO", meta: "NEXT.JS · PRISMA · POSTGRES" },
   { key: "souq", cx: -48, cy: -238, w: 200, h: 125, sx: 196 / 200, sy: 121 / 125, rot: 1.5, clip: "sw-screen-2", accent: GOLD, label: "02 / XPO TILL", meta: "RUST · TAURI" },
-  { key: "store", cx: 156, cy: -268, w: 184, h: 112, sx: 1, sy: 1, rot: -1.4, clip: "sw-screen-4", accent: GOLD, label: "03 / DEKKANI", meta: "REACT · PRISMA · POSTGRES" },
+  { key: "store", cx: 156, cy: -268, w: 184, h: 112, sx: 1, sy: 1, rot: -1.4, clip: "sw-screen-4", accent: GOLD, label: "03 / DEKKANI", meta: "REACT · VITE · TAILWIND" },
   { key: "type", cx: 352, cy: -246, w: 184, h: 112, sx: 180 / 190, sy: 110 / 120, rot: -1.5, clip: "sw-screen-3", accent: CORAL, label: "04 / PORTFOLIO", meta: "REACT · SVG · MOTION" },
 ] as const;
 
